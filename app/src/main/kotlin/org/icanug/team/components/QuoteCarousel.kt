@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.icanug.team.DarkText
 import org.icanug.team.PrimaryOrange
-import org.icanug.team.QuoteItem
+import org.icanug.team.model.QuoteItem
 import org.icanug.team.R
 
 @Composable

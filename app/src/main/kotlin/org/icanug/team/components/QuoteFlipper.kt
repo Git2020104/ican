@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.icanug.team.DarkText
-import org.icanug.team.QuoteItem
+import org.icanug.team.model.QuoteItem
 import org.icanug.team.R
 
 @Composable
@@ -92,7 +92,7 @@ fun QuoteFlipper() {
                             .fillMaxWidth()
                             .height(160.dp)
                     )
-
+                    /* 
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -107,6 +107,7 @@ fun QuoteFlipper() {
                             color = DarkText
                         )
                     }
+                    */
                 }
             }
         }
