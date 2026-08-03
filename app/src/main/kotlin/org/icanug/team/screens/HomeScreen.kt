@@ -41,6 +41,7 @@ import org.icanug.team.R
 import org.icanug.team.WhiteText
 import org.icanug.team.components.ContactCard
 import org.icanug.team.components.ImageCarousel
+import org.icanug.team.components.ResourcesCard
 import org.icanug.team.components.TopPane
 
 @Composable

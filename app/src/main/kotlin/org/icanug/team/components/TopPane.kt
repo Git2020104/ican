@@ -28,6 +28,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -42,11 +43,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.util.Calendar
 import org.icanug.team.R
 
 val PrimaryOrange = Color(0xFFE58000)
 val DarkText = Color(0xFF2C2C2C)
 val WhiteText = Color(0xFFFFFFFF)
+
+/**
+ * Returns a dynamic greeting based on the current hour of the day.
+ */
+private fun getGreeting(): String {
+    val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+    return when (hour) {
+        in 5..11 -> "Good Morning"
+        in 12..16 -> "Good Afternoon"
+        in 17..21 -> "Good Evening"
+        else -> "Good Night"
+    }
+}
 
 @Composable
 fun SetSystemBarsColor(color: Color) {
@@ -68,6 +83,9 @@ fun TopPane(
     onNavigateToReports: () -> Unit = {}
 ) {
     SetSystemBarsColor(color = PrimaryOrange)
+
+    // Dynamically calculate greeting text
+    val greeting = remember { getGreeting() }
 
     Box(
         modifier = Modifier
@@ -92,7 +110,7 @@ fun TopPane(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "Good Morning",
+                text = greeting,
                 textAlign = TextAlign.Start,
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
@@ -155,22 +173,19 @@ fun TopPane(
                     title = "Bible Study",
                     icon = Icons.Outlined.AutoStories,
                     modifier = Modifier.weight(1f),
-                    //onClick = onNavigateToBibleStudy
-                    onClick = { }
+                    onClick = onNavigateToBibleStudy
                 )
                 GridCard(
                     title = "Fellowships",
                     icon = Icons.Outlined.Groups,
                     modifier = Modifier.weight(1f),
-                    //onClick = onNavigateToFellowships
-                    onClick = { }
+                    onClick = onNavigateToFellowships
                 )
                 GridCard(
                     title = "Reports",
                     icon = Icons.Outlined.BarChart,
                     modifier = Modifier.weight(1f),
-                    //onClick = onNavigateToReports
-                    onClick = { }
+                    onClick = onNavigateToReports
                 )
             }
         }

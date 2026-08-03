@@ -9,6 +9,10 @@ import org.icanug.team.screens.LoginScreen
 import org.icanug.team.screens.RegisterScreen
 import org.icanug.team.screens.ReportsScreen
 
+// Import your Fellowships and Bible Study screens here once created:
+// import org.icanug.team.screens.FellowshipsScreen
+// import org.icanug.team.screens.BibleStudyScreen
+
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
@@ -73,6 +77,31 @@ fun AppNavigation() {
                     // Trigger PDF generation or download
                 }
             )
+        }
+
+        // 5. Fellowships Screen Destination
+        composable(Screen.Fellowships.route) {
+            // Replace with your FellowshipsScreen composable
+            /* FellowshipsScreen(
+                onBackClick = { navController.popBackStack() }
+            ) */
+        }
+
+        // 6. Bible Study Screen Destination
+        composable(Screen.BibleStudy.route) {
+            // Replace with your BibleStudyScreen composable
+            /* BibleStudyScreen(
+                onBackClick = { navController.popBackStack() }
+            ) */
+        }
+        
+        
+        // 7. Handbook Screen Destination
+        composable(Screen.Handbook.route) {
+            // Replace with your BibleStudyScreen composable
+            /* BibleStudyScreen(
+                onBackClick = { navController.popBackStack() }
+            ) */
         }
     }
 }
