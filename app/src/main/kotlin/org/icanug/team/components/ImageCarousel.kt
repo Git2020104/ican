@@ -81,7 +81,7 @@ fun ImageCarousel(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(160.dp)
+                        .height(120.dp)
                 )
                 
                 /* 

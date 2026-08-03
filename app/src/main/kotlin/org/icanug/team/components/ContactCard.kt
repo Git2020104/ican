@@ -57,7 +57,7 @@ fun ContactCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(160.dp)
+            .height(140.dp)
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {

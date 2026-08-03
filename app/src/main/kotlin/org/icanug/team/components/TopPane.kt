@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,8 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.FolderSpecial
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,9 +52,6 @@ val PrimaryOrange = Color(0xFFE58000)
 val DarkText = Color(0xFF2C2C2C)
 val WhiteText = Color(0xFFFFFFFF)
 
-/**
- * Returns a dynamic greeting based on the current hour of the day.
- */
 private fun getGreeting(): String {
     val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
     return when (hour) {
@@ -80,11 +79,13 @@ fun TopPane(
     onLoginClick: () -> Unit = {},
     onNavigateToBibleStudy: () -> Unit = {},
     onNavigateToFellowships: () -> Unit = {},
-    onNavigateToReports: () -> Unit = {}
+    onNavigateToReports: () -> Unit = {},
+    onNavigateToResources: () -> Unit = {},
+    onNavigateToProjects: () -> Unit = {},
+    onNavigateToGallery: () -> Unit = {}
 ) {
     SetSystemBarsColor(color = PrimaryOrange)
 
-    // Dynamically calculate greeting text
     val greeting = remember { getGreeting() }
 
     Box(
@@ -117,10 +118,10 @@ fun TopPane(
                 color = WhiteText
             )
 
-            // Login Card
+            // Compact Login Card
             Card(
-                shape = RoundedCornerShape(16.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+                shape = RoundedCornerShape(4.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 12.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -129,7 +130,7 @@ fun TopPane(
                         .fillMaxWidth()
                         .padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
                         text = "Welcome To",
@@ -148,7 +149,7 @@ fun TopPane(
 
                     Button(
                         onClick = onLoginClick,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(6.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = PrimaryOrange),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -164,36 +165,67 @@ fun TopPane(
                 }
             }
 
-            // Quick Action Grid Cards
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            // Quick Action Grid Cards (3x2 Layout)
+            Column(
+                modifier = Modifier.fillMaxWidth() .padding(horizontal = 30.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                GridCard(
-                    title = "Bible Study",
-                    icon = Icons.Outlined.AutoStories,
-                    modifier = Modifier.weight(1f),
-                    onClick = onNavigateToBibleStudy
-                )
-                GridCard(
-                    title = "Fellowships",
-                    icon = Icons.Outlined.Groups,
-                    modifier = Modifier.weight(1f),
-                    onClick = onNavigateToFellowships
-                )
-                GridCard(
-                    title = "Reports",
-                    icon = Icons.Outlined.BarChart,
-                    modifier = Modifier.weight(1f),
-                    onClick = onNavigateToReports
-                )
+                // Row 1 (Bible Study, Fellowships, Reports)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CompactGridCard(
+                        title = "Bible Study",
+                        icon = Icons.Outlined.AutoStories,
+                        modifier = Modifier.weight(1f),
+                        onClick = onNavigateToBibleStudy
+                    )
+                    CompactGridCard(
+                        title = "Fellowships",
+                        icon = Icons.Outlined.Groups,
+                        modifier = Modifier.weight(1f),
+                        onClick = onNavigateToFellowships
+                    )
+                    CompactGridCard(
+                        title = "Reports",
+                        icon = Icons.Outlined.BarChart,
+                        modifier = Modifier.weight(1f),
+                        onClick = onNavigateToReports
+                    )
+                }
+
+                // Row 2 (Resources, Projects, Gallery)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CompactGridCard(
+                        title = "Resources",
+                        icon = Icons.Outlined.FolderSpecial,
+                        modifier = Modifier.weight(1f),
+                        onClick = onNavigateToResources
+                    )
+                    CompactGridCard(
+                        title = "Projects",
+                        icon = Icons.Outlined.AccountTree,
+                        modifier = Modifier.weight(1f),
+                        onClick = onNavigateToProjects
+                    )
+                    CompactGridCard(
+                        title = "Gallery",
+                        icon = Icons.Outlined.Collections,
+                        modifier = Modifier.weight(1f),
+                        onClick = onNavigateToGallery
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-fun GridCard(
+fun CompactGridCard(
     title: String,
     icon: ImageVector,
     modifier: Modifier = Modifier,
@@ -201,11 +233,11 @@ fun GridCard(
 ) {
     Card(
         onClick = onClick,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(4.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        border = BorderStroke(width = 1.dp, color = WhiteText.copy(alpha = 0.2f)),
-        modifier = modifier.aspectRatio(1.05f)
+        border = BorderStroke(width = 1.dp, color = WhiteText.copy(alpha = 0.25f)),
+        modifier = modifier.height(85.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
@@ -215,32 +247,31 @@ fun GridCard(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth()
-                    .background(Color.Transparent),
+                    .fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = title,
                     tint = WhiteText,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(34.dp)
                 )
             }
 
             Surface(
                 color = Color.White,
-                shape = RoundedCornerShape(bottomStart = 8.dp, bottomEnd = 8.dp),
+                shape = RoundedCornerShape(bottomStart = 4.dp, bottomEnd = 4.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp, horizontal = 2.dp),
+                        .padding(vertical = 5.dp, horizontal = 3.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
                         text = title,
-                        fontSize = 14.sp,
+                        fontSize = 10.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = DarkText,
                         textAlign = TextAlign.Center,

@@ -8,10 +8,7 @@ import org.icanug.team.screens.HomeScreen
 import org.icanug.team.screens.LoginScreen
 import org.icanug.team.screens.RegisterScreen
 import org.icanug.team.screens.ReportsScreen
-
-// Import your Fellowships and Bible Study screens here once created:
-// import org.icanug.team.screens.FellowshipsScreen
-// import org.icanug.team.screens.BibleStudyScreen
+import org.icanug.team.screens.WelfareSchemeScreen
 
 @Composable
 fun AppNavigation() {
@@ -35,6 +32,9 @@ fun AppNavigation() {
                 },
                 onNavigateToFellowships = {
                     navController.navigate(Screen.Fellowships.route)
+                },
+                onNavigateToWelfareScheme = {
+                    navController.navigate(Screen.Enterprise.route)
                 }
             )
         }
@@ -53,7 +53,7 @@ fun AppNavigation() {
             )
         }
 
-        // 3. Register Screen Destination
+        // 3. Register Wizard Screen Destination
         composable(Screen.Register.route) {
             RegisterScreen(
                 onRegisterSuccess = {
@@ -67,38 +67,43 @@ fun AppNavigation() {
             )
         }
 
-        // 4. Financial Reports Screen Destination
+        // 4. Financial Reports Destination
         composable(Screen.Reports.route) {
             ReportsScreen(
                 onBackClick = {
                     navController.popBackStack()
                 },
                 onExportPdfClick = {
-                    // Trigger PDF generation or download
+                    // Trigger PDF export
                 }
             )
         }
 
-        // 5. Fellowships Screen Destination
+        // 5. Enterprise & Welfare Scheme Destination (Fixed Reference)
+        composable(Screen.Enterprise.route) {
+            WelfareSchemeScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        // 6. Interactive Handbook Destination (Placeholder)
+        composable(Screen.Handbook.route) {
+            /* HandbookScreen(
+                onBackClick = { navController.popBackStack() }
+            ) */
+        }
+
+        // 7. Fellowships Destination (Placeholder)
         composable(Screen.Fellowships.route) {
-            // Replace with your FellowshipsScreen composable
             /* FellowshipsScreen(
                 onBackClick = { navController.popBackStack() }
             ) */
         }
 
-        // 6. Bible Study Screen Destination
+        // 8. Bible Study Destination (Placeholder)
         composable(Screen.BibleStudy.route) {
-            // Replace with your BibleStudyScreen composable
-            /* BibleStudyScreen(
-                onBackClick = { navController.popBackStack() }
-            ) */
-        }
-        
-        
-        // 7. Handbook Screen Destination
-        composable(Screen.Handbook.route) {
-            // Replace with your BibleStudyScreen composable
             /* BibleStudyScreen(
                 onBackClick = { navController.popBackStack() }
             ) */
